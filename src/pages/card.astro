@@ -95,7 +95,7 @@ const contactLinks = [
             {CARD.projects.map((project) => (
               <li>
                 <a href={project.url}>
-                  <img src={new URL(project.imageUrl).pathname} width="44" height="44" alt="" />
+                  <img src={project.imagePath} width="44" height="44" alt="" />
                   <span>
                     <strong>{project.title}</strong>
                     <span class="project-note">{project.subtitle}</span>

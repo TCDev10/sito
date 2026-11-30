@@ -1,5 +1,6 @@
 const CARD_ORIGIN = 'https://tcdev.xyz';
-const assetUrl = (name: string) => `${CARD_ORIGIN}/images/card/${name}`;
+const assetPath = (name: string) => `/images/card/${name}?v=1`;
+const assetUrl = (name: string) => `${CARD_ORIGIN}${assetPath(name)}`;
 
 /** Single source of truth for the public business card, vCard, and Wallet pass. */
 export const CARD = {
@@ -20,7 +21,7 @@ export const CARD = {
     walletWideLogoUrl: assetUrl('wallet-wide.png'),
     walletHeroUrl: assetUrl('wallet-hero.png'),
     avatarUrl: `${CARD_ORIGIN}/logo.jpg`,
-    googleWalletBadgePath: '/images/card/google-wallet-it.svg',
+    googleWalletBadgePath: assetPath('google-wallet-it.svg'),
   },
   projects: [
     {
@@ -28,12 +29,14 @@ export const CARD = {
       subtitle: 'Scopri dove si trova il tuo bus in tempo reale.',
       url: 'https://inktimely.tcdev.xyz',
       imageUrl: assetUrl('inktimely.png'),
+      imagePath: assetPath('inktimely.png'),
     },
     {
       title: 'AutoDesign',
       subtitle: 'Crea il tuo sito con l’AI. Iscriviti alla lista d’attesa.',
       url: 'https://autodesign.tcdev.xyz',
       imageUrl: assetUrl('autodesign.png'),
+      imagePath: assetPath('autodesign.png'),
     },
   ],
 } as const;
@@ -49,7 +52,8 @@ export function walletObjectId(issuerId: string) {
 export function walletClassPayload(issuerId: string) {
   return {
     id: walletClassId(issuerId),
-    homepageUri: { uri: CARD.cardUrl, description: 'Biglietto da visita TCDev' },
+    // Everyone who scans the business card can save the same Wallet object.
+    multipleDevicesAndHoldersAllowedStatus: 'MULTIPLE_HOLDERS',
     valueAddedModuleData: CARD.projects.map((project) => ({
       header: { defaultValue: { language: 'it', value: project.title } },
       body: { defaultValue: { language: 'it', value: project.subtitle } },
