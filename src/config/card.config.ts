@@ -139,9 +139,10 @@ export function walletObjectPayload(issuerId: string) {
     ],
     linksModuleData: {
       uris: [
-        { uri: `mailto:${CARD.email}`, description: 'Mail' },
         { uri: 'tel:+393505391029', description: 'Telefono' },
+        { uri: `mailto:${CARD.email}`, description: 'Mail' },
         { uri: CARD.github, description: 'GitHub' },
+        { uri: CARD.website, description: 'TCDev website' },
       ],
     },
   };
