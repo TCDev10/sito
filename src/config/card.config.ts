@@ -1,3 +1,6 @@
+const CARD_ORIGIN = 'https://tcdev.xyz';
+const assetUrl = (name: string) => `${CARD_ORIGIN}/images/card/${name}`;
+
 /** Single source of truth for the public business card, vCard, and Wallet pass. */
 export const CARD = {
   name: 'Riccardo Caliò',
@@ -8,56 +11,29 @@ export const CARD = {
   email: 'email@tcdev.xyz',
   phone: '+39 350 539 1029',
   phoneDisplay: '350 539 1029',
-  website: 'https://tcdev.xyz',
-  cardUrl: 'https://tcdev.xyz/card',
+  website: CARD_ORIGIN,
+  cardUrl: `${CARD_ORIGIN}/card`,
   github: 'https://github.com/TCDev10/',
+  githubHandle: '@TCDev10',
   walletBackground: '#142952',
-  badge: 'Silver',
-  // Temporary images: replace these URLs when final card artwork is ready.
   assets: {
-    walletWideLogoUrl:
-      'https://cdn.discordapp.com/attachments/1263133094832242823/1576729847869481060/Banner_LinkedIn_-_Studio_di_design_-_Elegante_fiori_e_rosa.png?ex=6b0dfb99&is=6b0caa19&hm=a2af8e4890cef07db62aacc36dcf85f4fcf9d74e83d727529eb9759b214e3a0d&',
-    walletHeroUrl:
-      'https://cdn.discordapp.com/attachments/1263133094832242823/1576734139372019952/Banner_LinkedIn_-_Studio_di_design_-_Elegante_fiori_e_rosa_1584_x_1584_px_2.png?ex=6b0dff99&is=6b0cae19&hm=73efa22ae0be5b47f660198d949c5a5b12c0a1df3d9d24c17ee17e1d53bbabb5&',
-    avatarUrl: 'https://tcdev.xyz/logo.jpg',
-    coverBannerUrl:
-      'https://cdn.discordapp.com/attachments/1263133094832242823/1576734139372019952/Banner_LinkedIn_-_Studio_di_design_-_Elegante_fiori_e_rosa_1584_x_1584_px_2.png?ex=6b0dff99&is=6b0cae19&hm=73efa22ae0be5b47f660198d949c5a5b12c0a1df3d9d24c17ee17e1d53bbabb5&',
+    walletWideLogoUrl: assetUrl('wallet-wide.png'),
+    walletHeroUrl: assetUrl('wallet-hero.png'),
+    avatarUrl: `${CARD_ORIGIN}/logo.jpg`,
+    googleWalletBadgePath: '/images/card/google-wallet-it.svg',
   },
   projects: [
     {
       title: 'InkTimely',
-      subtitle: 'Che fine ha fatto il bus? con InkTimely lo sai in tempo reale!',
+      subtitle: 'Scopri dove si trova il tuo bus in tempo reale.',
       url: 'https://inktimely.tcdev.xyz',
-      imageUrl:
-        'https://cdn.discordapp.com/attachments/1263133094832242823/1576732366335119390/Senza_titolo_1110_x_1110_px.png?ex=6b0dfdf2&is=6b0cac72&hm=aff31424fe320a4fb8661b2a338e568fbc0e478ff523937cb7eb6ddf3b4d2614&',
+      imageUrl: assetUrl('inktimely.png'),
     },
     {
       title: 'AutoDesign',
-      subtitle:
-        'La tua idea trasformata in un sito dal design curato. AutoDesign ti aiuta a crearlo con l’AI. Unisciti alla waitlist.',
+      subtitle: 'Crea il tuo sito con l’AI. Iscriviti alla lista d’attesa.',
       url: 'https://autodesign.tcdev.xyz',
-      imageUrl: 'https://autodesign.tcdev.xyz/brand/autodesign-logo.png',
-    },
-  ],
-  cardLinks: [
-    {
-      title: 'InkTimely',
-      subtitle: 'Bus in tempo reale',
-      url: 'https://inktimely.tcdev.xyz',
-      imageUrl:
-        'https://cdn.discordapp.com/attachments/1263133094832242823/1576732366335119390/Senza_titolo_1110_x_1110_px.png?ex=6b0dfdf2&is=6b0cac72&hm=aff31424fe320a4fb8661b2a338e568fbc0e478ff523937cb7eb6ddf3b4d2614&',
-    },
-    {
-      title: 'AutoDesign',
-      subtitle: 'AI Website Builder',
-      url: 'https://autodesign.tcdev.xyz',
-      imageUrl: 'https://autodesign.tcdev.xyz/brand/autodesign-logo.png',
-    },
-    {
-      title: 'Portfolio Completo',
-      subtitle: 'tcdev.xyz',
-      url: 'https://tcdev.xyz',
-      imageUrl: 'https://cdn.discordapp.com/attachments/1263133094832242823/1576729847869481060/Banner_LinkedIn_-_Studio_di_design_-_Elegante_fiori_e_rosa.png?ex=6b0dfb99&is=6b0caa19&hm=a2af8e4890cef07db62aacc36dcf85f4fcf9d74e83d727529eb9759b214e3a0d&',
+      imageUrl: assetUrl('autodesign.png'),
     },
   ],
 } as const;
@@ -73,12 +49,7 @@ export function walletObjectId(issuerId: string) {
 export function walletClassPayload(issuerId: string) {
   return {
     id: walletClassId(issuerId),
-    issuerName: CARD.brand,
-    homepageUri: { uri: CARD.cardUrl, description: 'TCDev' },
-    heroImage: {
-      sourceUri: { uri: CARD.assets.walletHeroUrl },
-      contentDescription: { defaultValue: { language: 'it', value: `${CARD.name} cover` } },
-    },
+    homepageUri: { uri: CARD.cardUrl, description: 'Biglietto da visita TCDev' },
     valueAddedModuleData: CARD.projects.map((project) => ({
       header: { defaultValue: { language: 'it', value: project.title } },
       body: { defaultValue: { language: 'it', value: project.subtitle } },
@@ -115,16 +86,15 @@ export function walletObjectPayload(issuerId: string) {
     classId: walletClassId(issuerId),
     state: 'ACTIVE',
     cardTitle: { defaultValue: { language: 'it', value: CARD.brand } },
-    subheader: { defaultValue: { language: 'it', value: CARD.brand } },
     header: { defaultValue: { language: 'it', value: CARD.name } },
     hexBackgroundColor: CARD.walletBackground,
     heroImage: {
       sourceUri: { uri: CARD.assets.walletHeroUrl },
-      contentDescription: { defaultValue: { language: 'it', value: `${CARD.name} cover` } },
+      contentDescription: { defaultValue: { language: 'it', value: 'Grafica di InkTimely' } },
     },
     wideLogo: {
       sourceUri: { uri: CARD.assets.walletWideLogoUrl },
-      contentDescription: { defaultValue: { language: 'it', value: `${CARD.brand} banner` } },
+      contentDescription: { defaultValue: { language: 'it', value: 'Logo InkTimely su sfondo blu' } },
     },
     logo: {
       sourceUri: { uri: CARD.assets.avatarUrl },
@@ -135,13 +105,14 @@ export function walletObjectPayload(issuerId: string) {
       { id: 'row1left', header: 'Email', body: CARD.email },
       { id: 'row1right', header: 'Telefono', body: CARD.phoneDisplay },
       { id: 'row2left', header: 'Sito', body: 'tcdev.xyz' },
-      { id: 'row2right', header: 'Type', body: CARD.badge },
+      { id: 'row2right', header: 'GitHub', body: CARD.githubHandle },
     ],
     linksModuleData: {
       uris: [
-        { uri: `mailto:${CARD.email}`, description: 'Mail' },
-        { uri: 'tel:+393505391029', description: 'Telefono' },
-        { uri: CARD.github, description: 'GitHub' },
+        { id: 'phone', uri: `tel:${CARD.phone.replace(/\s/g, '')}`, description: 'Telefono' },
+        { id: 'email', uri: `mailto:${CARD.email}`, description: 'Email' },
+        { id: 'github', uri: CARD.github, description: 'GitHub' },
+        { id: 'website', uri: CARD.website, description: 'Sito TCDev' },
       ],
     },
   };

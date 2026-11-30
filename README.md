@@ -121,7 +121,12 @@ Git integration on `main` is the primary path.
 
 ### Google Wallet setup
 
-Set `GOOGLE_WALLET_ISSUER_ID` and either `GOOGLE_WALLET_SERVICE_ACCOUNT_JSON` or both `GOOGLE_WALLET_CLIENT_EMAIL` and `GOOGLE_WALLET_PRIVATE_KEY` in the local environment / Cloudflare Pages secrets. The service account must have Google Wallet API access for the issuer. `/api/wallet` responds with HTTP 503 and the missing setting names when credentials are absent. Run `npm run wallet:sync-class` after setting credentials to create or update both the class and object before issuing passes. The object is synchronized in full with the remote API; the save JWT references its ID so it stays below Google's safe 1,800-character encoded-token limit.
+1. In the Cloudflare Pages project, open **Settings → Variables and Secrets** for **Production**. Set `GOOGLE_WALLET_ISSUER_ID` and either the `GOOGLE_WALLET_SERVICE_ACCOUNT_JSON` secret or the `GOOGLE_WALLET_CLIENT_EMAIL` variable and `GOOGLE_WALLET_PRIVATE_KEY` secret. Give the service account the Developer role on the corresponding issuer in the Google Pay & Wallet Console.
+2. Keep the Pages build command as `npm run build`. Deploy so the runtime configuration and the pass images under `/images/card/` are live.
+3. With the same issuer and service account set locally, run `npm run wallet:sync-class`. Repeat after changing the pass design or contact fields. The command updates the existing class and object, and the save JWT references the object ID to stay below Google's safe 1,800-character encoded-token limit.
+4. Request publishing access for the issuer in the Google Pay & Wallet Console. Once Google approves it, verify that someone outside the issuer's test accounts can save the pass from `/card`.
+
+The Italian badge in `public/images/card/` comes from the [official Google Wallet SVG assets](https://developers.google.com/wallet/generic/resources/brand-guidelines).
 
 ## Content notes
 

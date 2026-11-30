@@ -1,357 +1,316 @@
 ---
+import '@fontsource-variable/instrument-sans';
+import QRCode from 'qrcode';
 import { CARD } from '../config/card.config';
+
+const title = `${CARD.name} · ${CARD.brand}`;
+const qr = await QRCode.toString(CARD.cardUrl, { type: 'svg', margin: 4, errorCorrectionLevel: 'M' });
+const contactLinks = [
+  { label: 'Email', value: CARD.email, href: `mailto:${CARD.email}` },
+  { label: 'Telefono', value: CARD.phone, href: `tel:${CARD.phone.replace(/\s/g, '')}` },
+  { label: 'GitHub', value: CARD.githubHandle, href: CARD.github },
+  { label: 'Portfolio', value: 'tcdev.xyz', href: CARD.website },
+];
 ---
 
 <!doctype html>
 <html lang="it">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#0D0E12" />
-    <meta name="description" content={`${CARD.name} — ${CARD.role} presso ${CARD.brand}.`} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3f4f8" />
+    <meta name="description" content={`${CARD.name}, ${CARD.role}. Contatti, progetti e biglietto da visita digitale.`} />
+    <link rel="canonical" href={CARD.cardUrl} />
+    <link rel="icon" href="/favicon.ico" />
     <meta property="og:type" content="profile" />
-    <meta property="og:title" content="Riccardo Caliò — TCDev | Digital Business Card" />
-    <meta property="og:description" content={`${CARD.role} · ${CARD.location}`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={CARD.bio} />
     <meta property="og:url" content={CARD.cardUrl} />
-    <meta property="og:image" content={CARD.assets.coverBannerUrl} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <title>Riccardo Caliò — TCDev | Digital Business Card</title>
-    <style>
-      :root {
-        color-scheme: dark;
-        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        color: #f8fafc;
-        background: #0d0e12;
-        font-synthesis: none;
-        text-rendering: optimizeLegibility;
-      }
-      * { box-sizing: border-box; }
-      body {
-        min-width: 320px;
-        min-height: 100vh;
-        min-height: 100svh;
-        margin: 0;
-        padding: max(20px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
-        display: grid;
-        place-items: center;
-        background: radial-gradient(ellipse at 50% 0%, #18223a 0, #0d0e12 54%);
-      }
-      button, a { font: inherit; }
-      button:focus-visible, a:focus-visible { outline: 3px solid #60a5fa; outline-offset: 3px; }
-      .card {
-        width: min(100%, 420px);
-        overflow: hidden;
-        border: 1px solid #ffffff12;
-        border-radius: 25px;
-        background: #181a20;
-        box-shadow: 0 28px 90px #0009;
-      }
-      .cover {
-        position: relative;
-        height: 144px;
-        background: #142952;
-      }
-      .cover-image { display: block; width: 100%; height: 100%; object-fit: cover; }
-      .cover-actions { position: absolute; inset: 13px 14px auto auto; display: flex; gap: 8px; }
-      .icon-button {
-        display: inline-grid;
-        min-width: 42px;
-        height: 40px;
-        place-items: center;
-        padding: 0 12px;
-        border: 1px solid #ffffff3b;
-        border-radius: 12px;
-        background: #0d0e12c9;
-        color: #fff;
-        font-size: 13px;
-        font-weight: 700;
-        cursor: pointer;
-        backdrop-filter: blur(12px);
-      }
-      .icon-button:hover { background: #0d0e12ed; }
-      .content { padding: 0 24px 25px; }
-      .avatar {
-        display: block;
-        width: 82px;
-        height: 82px;
-        margin-top: -42px;
-        border: 4px solid #181a20;
-        border-radius: 22px;
-        object-fit: cover;
-        background: #142952;
-        position: relative;
-      }
-      .identity { margin-top: 15px; }
-      h1 { margin: 0; font-size: clamp(27px, 8vw, 32px); line-height: 1.12; letter-spacing: -.045em; }
-      .role { margin: 7px 0 0; color: #c3cad7; font-size: 14px; }
-      .meta { display: flex; flex-wrap: wrap; gap: 8px 15px; margin-top: 13px; color: #aab2c1; font-size: 12px; }
-      .meta span { display: inline-flex; align-items: center; gap: 7px; }
-      .brand { color: #dce7fc; font-weight: 650; }
-      .bio { margin: 16px 0 19px; color: #aeb6c5; font-size: 13px; line-height: 1.55; }
-      .contact-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-      .save-contact, .save-wallet {
-        display: flex;
-        width: 100%;
-        min-height: 50px;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-        padding: 8px 7px;
-        border-radius: 13px;
-        color: #fff;
-        font-size: 12px;
-        font-weight: 750;
-        line-height: 1.15;
-        text-align: center;
-        text-decoration: none;
-        transition: background .15s ease, transform .15s ease;
-      }
-      .save-contact { border: 0; background: #2563eb; cursor: pointer; }
-      .save-contact:hover { background: #1d4ed8; }
-      .save-contact:active { transform: scale(.99); }
-      .save-wallet { border: 1px solid #315182; background: #131b2e; color: #dbeafe; cursor: pointer; }
-      .save-wallet:hover:not(:disabled) { background: #17223a; }
-      .save-wallet:active:not(:disabled) { transform: scale(.99); }
-      .save-wallet:disabled { cursor: progress; opacity: .75; }
-      .quick-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 11px; }
-      .quick-link {
-        display: flex;
-        min-height: 45px;
-        align-items: center;
-        justify-content: center;
-        gap: 9px;
-        border: 1px solid #ffffff18;
-        border-radius: 12px;
-        background: #20232b;
-        color: #f4f6fb;
-        font-size: 13px;
-        font-weight: 650;
-        text-decoration: none;
-        transition: background .15s ease, border-color .15s ease;
-      }
-      .quick-link:hover { border-color: #3b4d6c; background: #262a34; }
-      .section-label { margin: 22px 0 9px; color: #828b9b; font-size: 10px; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
-      .project-list { display: grid; gap: 9px; }
-      .project-link {
-        display: grid;
-        grid-template-columns: 42px minmax(0, 1fr) 18px;
-        min-height: 64px;
-        align-items: center;
-        gap: 11px;
-        padding: 10px 12px;
-        border: 1px solid #1e293b;
-        border-radius: 13px;
-        background: #131b2e;
-        color: #60a5fa;
-        text-decoration: none;
-        transition: border-color .15s ease, background .15s ease, transform .15s ease;
-      }
-      .project-link:hover { transform: translateY(-1px); border-color: #315182; background: #17223a; }
-      .project-icon { width: 42px; height: 42px; border: 1px solid #ffffff18; border-radius: 11px; object-fit: cover; background: #202a3c; }
-      .project-copy { min-width: 0; }
-      .project-title { display: block; overflow: hidden; color: #e8f1ff; font-size: 13px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
-      .project-subtitle { display: block; overflow: hidden; margin-top: 3px; color: #9aa9c2; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
-      .external { color: #60a5fa; font-size: 18px; text-align: center; }
-      .socials { display: flex; justify-content: center; gap: 18px; margin-top: 19px; }
-      .social-link { display: grid; justify-items: center; gap: 6px; color: #d5d9e2; font-size: 9px; font-weight: 750; letter-spacing: .12em; text-decoration: none; }
-      .social-icon { display: grid; width: 43px; height: 43px; place-items: center; border: 1px solid #ffffff1a; border-radius: 50%; background: #20232b; color: #f8fafc; font-size: 14px; font-weight: 750; }
-      .social-link:hover .social-icon { border-color: #60a5fa; color: #60a5fa; }
-      .toast { position: fixed; z-index: 10; right: 16px; bottom: max(18px, env(safe-area-inset-bottom)); left: 16px; width: fit-content; max-width: min(420px, calc(100vw - 32px)); margin: 0 auto; padding: 12px 15px; border: 1px solid #334155; border-radius: 12px; background: #181a20; color: #f8fafc; font-size: 13px; box-shadow: 0 12px 32px #0008; }
-      .toast[hidden] { display: none; }
-      dialog { width: min(calc(100% - 32px), 360px); padding: 0; border: 1px solid #334155; border-radius: 20px; background: #181a20; color: #f8fafc; box-shadow: 0 28px 90px #000c; }
-      dialog::backdrop { background: #000b; backdrop-filter: blur(5px); }
-      .dialog-content { padding: 22px; text-align: center; }
-      .dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-      .dialog-head h2 { margin: 0; font-size: 17px; }
-      .close-button { width: 36px; height: 36px; border: 1px solid #ffffff24; border-radius: 10px; background: #242832; color: #fff; font-size: 20px; cursor: pointer; }
-      .qr-frame { display: grid; width: 100%; min-height: 256px; place-items: center; margin: 18px 0 12px; padding: 14px; border-radius: 14px; background: #fff; }
-      .qr-frame svg { display: block; width: 100%; max-width: 256px; height: auto; }
-      .qr-help { margin: 0; color: #aeb6c5; font-size: 12px; line-height: 1.5; }
-      .qr-url { display: block; overflow-wrap: anywhere; margin-top: 8px; color: #93c5fd; font-size: 12px; }
-      @media (max-width: 380px) {
-        body { padding-right: 10px; padding-left: 10px; }
-        .content { padding-right: 18px; padding-left: 18px; }
-      }
-      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
-    </style>
+    <meta property="og:image" content={CARD.assets.avatarUrl} />
+    <title>{title}</title>
   </head>
   <body>
     <main class="card" data-card-url={CARD.cardUrl}>
-      <div class="cover">
-        <img class="cover-image" src={CARD.assets.coverBannerUrl} alt="" />
-        <div class="cover-actions">
-          <button class="icon-button" id="qr-open" type="button" aria-label="Apri il codice QR">QR</button>
-          <button class="icon-button" id="share-link" type="button" aria-label="Condividi il biglietto">Share</button>
-        </div>
-      </div>
-      <section class="content">
-        <img class="avatar" src={CARD.assets.avatarUrl} alt={`${CARD.brand} avatar`} />
-        <div class="identity">
-          <h1>{CARD.name}</h1>
-          <p class="role">{CARD.role}</p>
-          <div class="meta">
-            <span class="brand"><span aria-hidden="true">▣</span> {CARD.brand}</span>
-            <span><span aria-hidden="true">⌖</span> {CARD.location}</span>
-          </div>
-        </div>
-        <p class="bio">{CARD.bio}</p>
-
-        <div class="contact-actions">
-          <a class="save-contact" id="save-contact" href="/api/vcard" aria-label="Save Contact: download the contact card">
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
-              <rect x="3.5" y="3" width="17" height="18" rx="3"></rect>
-              <circle cx="9" cy="9" r="2.2"></circle>
-              <path d="M5.8 16.5c.5-2.2 1.6-3.3 3.2-3.3s2.7 1.1 3.2 3.3M15.2 9h2.5M15.2 13h2.5M15.2 17h2.5"></path>
-          </svg>
-          Save Contact
-          </a>
-          <button class="save-wallet" id="save-wallet" type="button">
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
-              <rect x="3" y="5" width="18" height="15" rx="3"></rect>
-              <path d="M3 9h18M16 14h2M7 5V3h10v2"></path>
+      <section class="profile" aria-labelledby="card-name">
+        <div class="profile-top">
+          <a class="wordmark" href={CARD.website}>{CARD.brand}</a>
+          <button id="share-link" class="share" type="button" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 15V3m-4 4 4-4 4 4M8 11H5v10h14V11h-3"></path>
             </svg>
-            Save to Wallet
+            Condividi
           </button>
         </div>
-        <div class="quick-actions">
-          <a class="quick-link" href={`mailto:${CARD.email}`}><span aria-hidden="true">✉</span> Email</a>
-          <a class="quick-link" href="tel:+393505391029"><span aria-hidden="true">☎</span> Call</a>
-        </div>
-        <p class="section-label">Progetti</p>
-        <div class="project-list">
-          {CARD.cardLinks.map((link) => (
-            <a class="project-link" href={link.url} target="_blank" rel="noopener noreferrer">
-              <img class="project-icon" src={link.imageUrl} alt="" loading="lazy" />
-              <span class="project-copy">
-                <span class="project-title">{link.title}</span>
-                <span class="project-subtitle">{link.subtitle}</span>
-              </span>
-              <span class="external" aria-hidden="true">↗</span>
-            </a>
-          ))}
+        <div class="identity">
+          <img class="portrait" src="/logo.jpg" width="96" height="96" alt="" />
+          <h1 id="card-name">Riccardo<br />Caliò<span aria-hidden="true">.</span></h1>
+          <p class="role">{CARD.role}</p>
+          <p class="location">Dalmine, Bergamo</p>
         </div>
 
-        <div class="socials" aria-label="Profili e sito">
-          <a class="social-link" href={CARD.github} target="_blank" rel="noopener noreferrer">
-            <span class="social-icon" aria-hidden="true">GH</span> GITHUB
-          </a>
-          <a class="social-link" href={CARD.website} target="_blank" rel="noopener noreferrer">
-            <span class="social-icon" aria-hidden="true">↗</span> TCDEV
-          </a>
-        </div>
+        <details class="qr">
+          <summary>Mostra il codice QR</summary>
+          <div class="qr-content">
+            <div class="qr-image" aria-hidden="true" set:html={qr} />
+            <p>Inquadra il codice per aprire il biglietto.</p>
+            <a href={CARD.cardUrl}>tcdev.xyz/card</a>
+          </div>
+        </details>
+        <p id="share-status" class="share-status" role="status"></p>
       </section>
-    </main>
 
-    <p class="toast" id="card-toast" role="status" aria-live="polite" hidden></p>
-    <dialog id="qr-modal" aria-labelledby="qr-title">
-      <div class="dialog-content">
-        <div class="dialog-head">
-          <h2 id="qr-title">Condividi il biglietto</h2>
-          <button class="close-button" id="qr-close" type="button" aria-label="Chiudi">×</button>
+      <div class="info">
+        <p class="bio">{CARD.bio}</p>
+        <div class="save-actions">
+          <a class="save-contact" id="save-contact" href="/api/vcard">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"></path>
+            </svg>
+            Salva contatto
+          </a>
+          <a class="wallet-badge" id="save-wallet" href="/api/wallet?redirect=true">
+            <img src={CARD.assets.googleWalletBadgePath} width="199" height="55" alt="Aggiungi a Google Wallet" />
+          </a>
         </div>
-        <div class="qr-frame" id="qr-code" aria-label="Codice QR del biglietto"></div>
-        <p class="qr-help">Inquadra il codice con la fotocamera del telefono.</p>
-        <a class="qr-url" href={CARD.cardUrl}>{CARD.cardUrl}</a>
+        <p id="wallet-status" class="wallet-status" role="status"></p>
+
+        <section class="contacts" aria-labelledby="contact-title">
+          <h2 id="contact-title">Contatti</h2>
+          <ul class="contact-grid">
+            {contactLinks.map(({ label, value, href }) => (
+              <li>
+                <a href={href}>
+                  <span class="contact-label">{label}</span>
+                  <span class="contact-value">{value}</span>
+                  <span class="arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section class="projects" aria-labelledby="project-title">
+          <h2 id="project-title">Progetti</h2>
+          <ul>
+            {CARD.projects.map((project) => (
+              <li>
+                <a href={project.url}>
+                  <img src={new URL(project.imageUrl).pathname} width="44" height="44" alt="" />
+                  <span>
+                    <strong>{project.title}</strong>
+                    <span class="project-note">{project.subtitle}</span>
+                  </span>
+                  <span class="arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
-    </dialog>
-
-    <script>
-      import QRCode from 'qrcode';
-
-      const card = document.querySelector<HTMLElement>('.card');
-      const cardUrl = card?.dataset.cardUrl ?? 'https://tcdev.xyz/card';
-      const toast = document.querySelector<HTMLElement>('#card-toast');
-      const saveButton = document.querySelector<HTMLButtonElement>('#save-wallet');
-      const qrModal = document.querySelector<HTMLDialogElement>('#qr-modal');
-      const qrCode = document.querySelector<HTMLElement>('#qr-code');
-      let toastTimer = 0;
-
-      function showToast(message: string) {
-        if (!toast) return;
-        toast.textContent = message;
-        toast.hidden = false;
-        window.clearTimeout(toastTimer);
-        toastTimer = window.setTimeout(() => { toast.hidden = true; }, 3600);
-      }
-
-      function downloadVCard() {
-        const link = document.createElement('a');
-        link.href = '/api/vcard';
-        link.download = 'Riccardo_Calio_TCDev.vcf';
-        document.body.append(link);
-        link.click();
-        link.remove();
-      }
-
-      saveButton?.addEventListener('click', async () => {
-        if (!saveButton) return;
-        const originalLabel = saveButton.textContent;
-        saveButton.disabled = true;
-        saveButton.setAttribute('aria-busy', 'true');
-        saveButton.textContent = 'Apro Google Wallet…';
-        try {
-          const response = await fetch('/api/wallet', { headers: { accept: 'application/json' } });
-          if (!response.ok) throw new Error(`Wallet non disponibile (${response.status})`);
-          const data = await response.json() as { saveUrl?: string };
-          const saveUrl = new URL(data.saveUrl ?? '');
-          if (saveUrl.origin !== 'https://pay.google.com' || !saveUrl.pathname.startsWith('/gp/v/save/')) {
-            throw new Error('Link Wallet non valido');
-          }
-          window.location.assign(saveUrl.href);
-        } catch {
-          showToast('Google Wallet non configurato: scarico il contatto .vcf.');
-          downloadVCard();
-          saveButton.disabled = false;
-          saveButton.removeAttribute('aria-busy');
-          saveButton.textContent = originalLabel;
-        }
-      });
-
-      async function copyCardLink() {
-        try {
-          await navigator.clipboard.writeText(cardUrl);
-          showToast('Link copiato negli appunti.');
-          return;
-        } catch {
-          window.prompt('Copia il link del biglietto', cardUrl);
-          showToast('Link pronto da copiare.');
-        }
-      }
-
-      document.querySelector<HTMLButtonElement>('#share-link')?.addEventListener('click', async () => {
-        if (navigator.share) {
-          try {
-            await navigator.share({ title: 'Riccardo Caliò — TCDev', url: cardUrl });
-            return;
-          } catch (error) {
-            if (error instanceof DOMException && error.name === 'AbortError') return;
-          }
-        }
-        await copyCardLink();
-      });
-
-      document.querySelector<HTMLButtonElement>('#qr-open')?.addEventListener('click', async () => {
-        if (!qrModal || !qrCode) return;
-        qrModal.showModal();
-        if (qrCode.dataset.generated === 'true') return;
-        try {
-          qrCode.innerHTML = await QRCode.toString(cardUrl, {
-            type: 'svg',
-            errorCorrectionLevel: 'H',
-            margin: 1,
-            width: 256,
-            color: { dark: '#0D0E12', light: '#FFFFFF' },
-          });
-          qrCode.dataset.generated = 'true';
-        } catch {
-          qrCode.textContent = cardUrl;
-        }
-      });
-
-      document.querySelector<HTMLButtonElement>('#qr-close')?.addEventListener('click', () => qrModal?.close());
-      qrModal?.addEventListener('click', (event) => {
-        if (event.target === qrModal) qrModal.close();
-      });
-    </script>
+    </main>
   </body>
 </html>
+
+<style>
+  :global(*) { box-sizing: border-box; }
+
+  :global(body) {
+    margin: 0;
+    background: #f3f4f8;
+    color: #141b2f;
+    font: 400 1rem/1.5 'Instrument Sans Variable', system-ui, sans-serif;
+  }
+
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #3159cf; outline-offset: 4px; }
+  .profile :is(a, button, summary):focus-visible { outline-color: #c3d3ff; }
+  button { font: inherit; }
+  svg { width: 19px; height: 19px; flex: none; }
+  ul { margin: 0; padding: 0; list-style: none; }
+
+  .card {
+    width: min(1056px, calc(100% - 48px));
+    margin: clamp(24px, 7vh, 80px) auto;
+    display: grid;
+    grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+    border: 1px solid #d9dfec;
+    border-radius: 30px;
+    background: #fff;
+    box-shadow: 0 24px 65px #1d2c5812;
+  }
+
+  .profile {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: clamp(24px, 4vw, 40px);
+    border-radius: 29px 0 0 29px;
+    background: radial-gradient(ellipse at 85% 92%, #2d4c98 0%, transparent 68%), #142952;
+    color: #fff;
+  }
+
+  .profile-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; }
+  .wordmark { font-size: 1.2rem; font-weight: 750; letter-spacing: -.06em; text-decoration: none; }
+  .wordmark:hover { text-decoration: underline; }
+  .share {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 13px;
+    border: 1px solid #8c9bbd;
+    border-radius: 999px;
+    background: transparent;
+    color: #fff;
+    font-size: .875rem;
+    cursor: pointer;
+  }
+  .share[hidden] { display: none; }
+  .share:hover { background: #ffffff18; }
+
+  .identity { margin: auto 0; padding-block: clamp(32px, 6vw, 65px); }
+  .portrait { display: block; object-fit: cover; border-radius: 22px; border: 3px solid #fff; }
+  h1 {
+    margin: 18px 0 12px;
+    font-size: clamp(3.15rem, 6.9vw, 5.65rem);
+    font-weight: 740;
+    letter-spacing: -.085em;
+    line-height: .96;
+  }
+  h1 span { color: #a9bfff; }
+  .role { margin: 0; font-size: clamp(1rem, 1.8vw, 1.25rem); font-weight: 650; }
+  .location { margin: 4px 0 0; color: #d2dcf8; font-size: .94rem; }
+
+  .qr { width: 100%; border-top: 1px solid #ffffff50; }
+  .qr summary { padding-block: 13px; width: fit-content; cursor: pointer; font-weight: 650; }
+  .qr-content { font-size: .9rem; color: #e0e8ff; overflow-wrap: anywhere; }
+  .qr-content p { margin-bottom: 4px; }
+  .qr-image { width: min(172px, 100%); overflow: hidden; border-radius: 12px; background: #fff; }
+  .qr-image :global(svg) { display: block; width: 100%; height: auto; }
+  .share-status, .wallet-status { margin: 8px 0 0; font-size: .875rem; }
+  .share-status:empty, .wallet-status:empty { margin: 0; }
+  .share-status { width: 100%; overflow-wrap: anywhere; }
+
+  .info { min-width: 0; padding: clamp(24px, 4vw, 42px); }
+  .bio { max-width: 34ch; margin: 0 0 19px; font-size: clamp(1.13rem, 2.3vw, 1.48rem); font-weight: 560; line-height: 1.35; letter-spacing: -.025em; }
+  .save-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .save-contact {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: #2447b3;
+    color: #fff;
+    font-size: .95rem;
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .save-contact:hover { background: #19348a; }
+  .wallet-badge { display: inline-flex; align-items: center; min-height: 55px; border-radius: 999px; }
+  .wallet-badge img { display: block; flex: none; }
+  .wallet-badge[aria-busy="true"] { cursor: progress; }
+  .wallet-status { color: #344361; }
+  h2 { margin: 0 0 8px; font-size: 1rem; font-weight: 750; }
+  .contacts, .projects { margin-top: 25px; }
+  .contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; }
+  .contact-grid a, .projects a { border-top: 1px solid #dde2eb; text-decoration: none; }
+  .contact-grid a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1px 6px;
+    min-height: 60px;
+    padding: 7px 0;
+    overflow-wrap: anywhere;
+  }
+  .contact-label { color: #475570; font-size: .81rem; }
+  .contact-value { grid-column: 1; font-weight: 650; }
+  .contact-grid .arrow { grid-column: 2; grid-row: 1 / 3; }
+  .arrow { color: #2447b3; }
+  .contact-grid a:hover .contact-value, .projects a:hover strong { text-decoration: underline; }
+
+  .projects a {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    gap: 11px;
+    align-items: center;
+    min-height: 66px;
+    padding: 9px 0;
+    overflow-wrap: anywhere;
+  }
+  .projects img { border: 1px solid #dde2eb; border-radius: 10px; object-fit: cover; }
+  .projects strong { display: block; }
+  .project-note { display: block; color: #475570; font-size: .875rem; }
+
+  @media (max-width: 740px) {
+    .card { width: min(100% - 32px, 528px); margin-block: 16px 28px; grid-template-columns: minmax(0, 1fr); }
+    .profile { border-radius: 29px 29px 0 0; }
+    .identity { padding-block: 25px; }
+  }
+
+  @media (max-width: 440px) {
+    .save-actions { flex-direction: column; align-items: flex-start; }
+    .contact-grid { column-gap: 10px; }
+  }
+</style>
+
+<script>
+  const card = document.querySelector<HTMLElement>('.card');
+  const cardUrl = card?.dataset.cardUrl;
+  const share = document.querySelector<HTMLButtonElement>('#share-link');
+  const shareStatus = document.querySelector<HTMLElement>('#share-status');
+
+  if (share && shareStatus && cardUrl) {
+    share.hidden = false;
+    share.addEventListener('click', async () => {
+      shareStatus.textContent = '';
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: document.title, url: cardUrl });
+          return;
+        } catch (error) {
+          if (error instanceof DOMException && error.name === 'AbortError') return;
+        }
+      }
+
+      try {
+        await navigator.clipboard.writeText(cardUrl);
+        shareStatus.textContent = 'Link copiato.';
+      } catch {
+        shareStatus.textContent = cardUrl;
+      }
+    });
+  }
+
+  const wallet = document.querySelector<HTMLAnchorElement>('#save-wallet');
+  const walletStatus = document.querySelector<HTMLElement>('#wallet-status');
+
+  if (wallet && walletStatus) {
+    wallet.addEventListener('click', async (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (wallet.getAttribute('aria-busy') === 'true') return;
+      wallet.setAttribute('aria-busy', 'true');
+      walletStatus.textContent = 'Apertura di Google Wallet…';
+
+      try {
+        const response = await fetch('/api/wallet', { signal: AbortSignal.timeout(10000) });
+        if (!response.ok) throw new Error('Wallet link unavailable');
+        const data = await response.json() as { saveUrl: string };
+        const url = new URL(data.saveUrl);
+        if (url.origin !== 'https://pay.google.com' || !url.pathname.startsWith('/gp/v/save/')) {
+          throw new Error('Invalid Wallet URL');
+        }
+        window.location.assign(url.href);
+        walletStatus.textContent = '';
+      } catch {
+        walletStatus.textContent = 'Google Wallet non è disponibile. Puoi comunque usare Salva contatto.';
+      } finally {
+        wallet.removeAttribute('aria-busy');
+      }
+    });
+  }
+</script>
