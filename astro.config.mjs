@@ -15,6 +15,7 @@ const ssrPhotoPages = ['it', 'en'].flatMap((lang) => [
   `${SITE_URL}/${lang}/photos`,
 ]);
 
+/** @param {string} url */
 function stripTrailingSlash(url) {
   if (url.endsWith('/') && url !== `${SITE_URL}/`) {
     return url.slice(0, -1);
@@ -27,6 +28,7 @@ function stripTrailingSlash(url) {
  * Avoids @astrojs/sitemap i18n helper, which treats unprefixed `/` as default locale
  * even when prefixDefaultLocale is true.
  */
+/** @param {string} canonicalUrl */
 function localeAlternates(canonicalUrl) {
   const path = new URL(canonicalUrl).pathname.replace(/\/$/, '') || '/';
   const match = path.match(/^\/(it|en)(\/.*)?$/);
@@ -59,9 +61,9 @@ export default defineConfig({
   i18n: {
     defaultLocale: 'it',
     locales: ['it', 'en'],
-    routing: {
-      prefixDefaultLocale: true,
-    },
+    // The portfolio has intentional unlocalized routes (/admin, /api/*, /card).
+    // Apply the locale middleware explicitly in src/middleware.ts.
+    routing: 'manual',
   },
   integrations: [
     sitemap({
@@ -88,6 +90,7 @@ export default defineConfig({
     }),
   ],
   vite: {
+    // @ts-expect-error Tailwind's Vite plugin currently resolves a different Vite type copy than Astro.
     plugins: [tailwindcss()],
   },
 });

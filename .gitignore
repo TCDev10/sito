@@ -8,6 +8,17 @@ yarn-error.log*
 pnpm-debug.log*
 .env
 .env.production
+.env.*
+!.env.example
+# Google Wallet / service-account credentials must stay outside the repository.
+*service-account*.json
+*service_account*.json
+*service*account*.json
+*credential*.json
+google-credentials*.json
+*.pem
+*.p12
+*.key
 .DS_Store
 .idea/
 .data/
