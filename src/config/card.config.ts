@@ -49,7 +49,8 @@ export function walletObjectId(issuerId: string) {
 export function walletClassPayload(issuerId: string) {
   return {
     id: walletClassId(issuerId),
-    homepageUri: { uri: CARD.cardUrl, description: 'Biglietto da visita TCDev' },
+    // Everyone who scans the business card can save the same Wallet object.
+    multipleDevicesAndHoldersAllowedStatus: 'MULTIPLE_HOLDERS',
     valueAddedModuleData: CARD.projects.map((project) => ({
       header: { defaultValue: { language: 'it', value: project.title } },
       body: { defaultValue: { language: 'it', value: project.subtitle } },
