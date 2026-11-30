@@ -1,6 +1,7 @@
-import { defineMiddleware } from 'astro:middleware';
+import { defineMiddleware, sequence } from 'astro:middleware';
+import { middleware as i18nRouting } from 'astro:i18n';
 
-export const onRequest = defineMiddleware(async (context, next) => {
+const publicRouting = defineMiddleware(async (context, next) => {
   const { pathname, search } = context.url;
 
   // www -> apex (only for requests that reach the Worker; static assets need a CF Redirect Rule).
@@ -31,5 +32,24 @@ export const onRequest = defineMiddleware(async (context, next) => {
     return context.redirect(`/it${pathname.toLowerCase()}${search}`, 301);
   }
 
+  // This standalone profile card intentionally lives outside the /it and /en page trees.
+  // Astro's prefixDefaultLocale routing renders it with a 404 status unless the exception is normalized.
+  if (pathname === '/card') {
+    const response = await next();
+    if (response.status === 404 && response.headers.get('content-type')?.startsWith('text/html')) {
+      return new Response(response.body, { status: 200, headers: response.headers });
+    }
+    return response;
+  }
+
   return next();
 });
+
+export const onRequest = sequence(
+  publicRouting,
+  i18nRouting({
+    prefixDefaultLocale: true,
+    redirectToDefaultLocale: true,
+    fallbackType: 'redirect',
+  }),
+);

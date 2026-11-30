@@ -10,6 +10,10 @@ type PhotosBucket = {
 type RuntimeEnv = {
   PHOTOS_BUCKET?: PhotosBucket;
   ADMIN_TOKEN?: string;
+  GOOGLE_WALLET_ISSUER_ID?: string;
+  GOOGLE_WALLET_SERVICE_ACCOUNT_JSON?: string;
+  GOOGLE_WALLET_CLIENT_EMAIL?: string;
+  GOOGLE_WALLET_PRIVATE_KEY?: string;
 };
 
 declare namespace App {
@@ -23,6 +27,10 @@ declare namespace App {
 interface ImportMetaEnv {
   readonly PUBLIC_SITE_URL?: string;
   readonly ADMIN_TOKEN?: string;
+  readonly GOOGLE_WALLET_ISSUER_ID?: string;
+  readonly GOOGLE_WALLET_SERVICE_ACCOUNT_JSON?: string;
+  readonly GOOGLE_WALLET_CLIENT_EMAIL?: string;
+  readonly GOOGLE_WALLET_PRIVATE_KEY?: string;
 }
 
 interface ImportMeta {

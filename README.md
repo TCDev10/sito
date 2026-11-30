@@ -48,6 +48,9 @@ Without an R2 binding the app uses **in-memory mock storage** seeded with:
 | `/api/upload` | Accept WebP (client-resized) into album |
 | `/api/auth` | Set admin cookie from token |
 | `/api/photos/[...key]` | Serve R2 object |
+| `/card` | Digital business card with Google Wallet and vCard links |
+| `/api/wallet` | Generate a signed Google Wallet save URL (or redirect with `?redirect=true`) |
+| `/api/vcard` | Download the configured business card as a vCard 3.0 file |
 
 ## Admin auth
 
@@ -113,6 +116,12 @@ Git integration on `main` is the primary path.
 | `npm run dev` | Local dev server |
 | `npm run build` | Production build |
 | `npm run preview` | Preview production build |
+| `npm run typecheck` | Astro and TypeScript diagnostics |
+| `npm run wallet:sync-class` | Create or update the Google Wallet GenericClass and GenericObject |
+
+### Google Wallet setup
+
+Set `GOOGLE_WALLET_ISSUER_ID` and either `GOOGLE_WALLET_SERVICE_ACCOUNT_JSON` or both `GOOGLE_WALLET_CLIENT_EMAIL` and `GOOGLE_WALLET_PRIVATE_KEY` in the local environment / Cloudflare Pages secrets. The service account must have Google Wallet API access for the issuer. `/api/wallet` responds with HTTP 503 and the missing setting names when credentials are absent. Run `npm run wallet:sync-class` after setting credentials to create or update both the class and object before issuing passes. The object is synchronized in full with the remote API; the save JWT references its ID so it stays below Google's safe 1,800-character encoded-token limit.
 
 ## Content notes
 
