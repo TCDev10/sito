@@ -21,6 +21,8 @@ export const CARD = {
     walletWideLogoUrl: assetUrl('wallet-wide.png'),
     walletHeroUrl: `${CARD_ORIGIN}/logo.jpg`,
     avatarUrl: `${CARD_ORIGIN}/logo.jpg`,
+    avatarPath: '/logo.webp',
+    inktimelyWalletBannerUrl: `${CARD_ORIGIN}/banner_logo_inktimely.png`,
     googleWalletBadgePath: assetPath('google-wallet-it.svg'),
   },
   projects: [
@@ -28,8 +30,9 @@ export const CARD = {
       title: 'InkTimely',
       subtitle: 'Scopri dove si trova il tuo bus in tempo reale.',
       url: 'https://inktimely.tcdev.xyz',
-      imageUrl: assetUrl('inktimely.png'),
-      imagePath: assetPath('inktimely.png'),
+      imageUrl: `${CARD_ORIGIN}/logo_inktimely.png`,
+      imagePath: '/logo_inktimely.webp',
+      bannerPath: '/banner_logo_inktimely.webp',
     },
     {
       title: 'AutoDesign',
@@ -37,6 +40,7 @@ export const CARD = {
       url: 'https://autodesign.tcdev.xyz',
       imageUrl: assetUrl('autodesign.png'),
       imagePath: assetPath('autodesign.png'),
+      bannerPath: null,
     },
   ],
 } as const;
@@ -104,6 +108,13 @@ export function walletObjectPayload(issuerId: string) {
       sourceUri: { uri: CARD.assets.avatarUrl },
       contentDescription: { defaultValue: { language: 'it', value: CARD.brand } },
     },
+    imageModulesData: [{
+      id: 'inktimely-banner',
+      mainImage: {
+        sourceUri: { uri: CARD.assets.inktimelyWalletBannerUrl },
+        contentDescription: { defaultValue: { language: 'it', value: 'Banner InkTimely' } },
+      },
+    }],
     barcode: { type: 'QR_CODE', value: CARD.cardUrl, alternateText: CARD.cardUrl },
     textModulesData: [
       { id: 'row1left', header: 'Email', body: CARD.email },

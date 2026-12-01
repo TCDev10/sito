@@ -42,7 +42,7 @@ const contactLinks = [
           </button>
         </div>
         <div class="identity">
-          <img class="portrait" src="/logo.jpg" width="96" height="96" alt="" />
+          <img class="portrait" src={CARD.assets.avatarPath} width="96" height="96" alt="" />
           <h1 id="card-name">Riccardo<br />Caliò<span aria-hidden="true">.</span></h1>
           <p class="role">{CARD.role}</p>
           <p class="location">Dalmine, Bergamo</p>
@@ -101,6 +101,9 @@ const contactLinks = [
                     <span class="project-note">{project.subtitle}</span>
                   </span>
                   <span class="arrow" aria-hidden="true">↗</span>
+                  {project.bannerPath && (
+                    <img class="project-banner" src={project.bannerPath} width="1584" height="1584" loading="lazy" alt="" />
+                  )}
                 </a>
               </li>
             ))}
@@ -242,6 +245,7 @@ const contactLinks = [
     overflow-wrap: anywhere;
   }
   .projects img { border: 1px solid #dde2eb; border-radius: 10px; object-fit: cover; }
+  .projects .project-banner { grid-column: 1 / -1; display: block; width: 100%; height: auto; }
   .projects strong { display: block; }
   .project-note { display: block; color: #475570; font-size: .875rem; }
 
