@@ -18,7 +18,6 @@ export const CARD = {
   githubHandle: '@TCDev10',
   walletBackground: '#142952',
   assets: {
-    walletWideLogoUrl: `${CARD_ORIGIN}/logo-wallet-rounded.webp`,
     walletHeroUrl: `${CARD_ORIGIN}/banner_logo_inktimely.webp`,
     avatarUrl: `${CARD_ORIGIN}/logo.jpg`,
     avatarPath: '/logo.webp',
@@ -99,12 +98,8 @@ export function walletObjectPayload(issuerId: string) {
       sourceUri: { uri: CARD.assets.walletHeroUrl },
       contentDescription: { defaultValue: { language: 'it', value: 'Banner InkTimely' } },
     },
-    wideLogo: {
-      sourceUri: { uri: CARD.assets.walletWideLogoUrl },
-      contentDescription: { defaultValue: { language: 'it', value: 'Logo TCDev' } },
-    },
     logo: {
-      sourceUri: { uri: CARD.assets.avatarUrl },
+      sourceUri: { uri: `${CARD_ORIGIN}${CARD.assets.avatarPath}` },
       contentDescription: { defaultValue: { language: 'it', value: CARD.brand } },
     },
     barcode: { type: 'QR_CODE', value: CARD.cardUrl, alternateText: CARD.cardUrl },
