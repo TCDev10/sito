@@ -18,11 +18,10 @@ export const CARD = {
   githubHandle: '@TCDev10',
   walletBackground: '#142952',
   assets: {
-    walletWideLogoUrl: assetUrl('wallet-wide.png'),
-    walletHeroUrl: `${CARD_ORIGIN}/logo.jpg`,
+    walletWideLogoUrl: `${CARD_ORIGIN}/logo.webp`,
+    walletHeroUrl: `${CARD_ORIGIN}/banner_logo_inktimely.webp`,
     avatarUrl: `${CARD_ORIGIN}/logo.jpg`,
     avatarPath: '/logo.webp',
-    inktimelyWalletBannerUrl: `${CARD_ORIGIN}/banner_logo_inktimely.png`,
     googleWalletBadgePath: assetPath('google-wallet-it.svg'),
   },
   projects: [
@@ -30,7 +29,7 @@ export const CARD = {
       title: 'InkTimely',
       subtitle: 'Scopri dove si trova il tuo bus in tempo reale.',
       url: 'https://inktimely.tcdev.xyz',
-      imageUrl: `${CARD_ORIGIN}/logo_inktimely.png`,
+      imageUrl: `${CARD_ORIGIN}/logo_inktimely.webp`,
       imagePath: '/logo_inktimely.webp',
       bannerPath: '/banner_logo_inktimely.webp',
     },
@@ -98,23 +97,16 @@ export function walletObjectPayload(issuerId: string) {
     hexBackgroundColor: CARD.walletBackground,
     heroImage: {
       sourceUri: { uri: CARD.assets.walletHeroUrl },
-      contentDescription: { defaultValue: { language: 'it', value: 'Logo TCDev' } },
+      contentDescription: { defaultValue: { language: 'it', value: 'Banner InkTimely' } },
     },
     wideLogo: {
       sourceUri: { uri: CARD.assets.walletWideLogoUrl },
-      contentDescription: { defaultValue: { language: 'it', value: 'Logo InkTimely su sfondo blu' } },
+      contentDescription: { defaultValue: { language: 'it', value: 'Logo TCDev' } },
     },
     logo: {
       sourceUri: { uri: CARD.assets.avatarUrl },
       contentDescription: { defaultValue: { language: 'it', value: CARD.brand } },
     },
-    imageModulesData: [{
-      id: 'inktimely-banner',
-      mainImage: {
-        sourceUri: { uri: CARD.assets.inktimelyWalletBannerUrl },
-        contentDescription: { defaultValue: { language: 'it', value: 'Banner InkTimely' } },
-      },
-    }],
     barcode: { type: 'QR_CODE', value: CARD.cardUrl, alternateText: CARD.cardUrl },
     textModulesData: [
       { id: 'row1left', header: 'Email', body: CARD.email },
