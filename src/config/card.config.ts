@@ -18,7 +18,7 @@ export const CARD = {
   githubHandle: '@TCDev10',
   walletBackground: '#142952',
   assets: {
-    walletWideLogoUrl: `${CARD_ORIGIN}/logo.webp`,
+    walletWideLogoUrl: `${CARD_ORIGIN}/logo-wallet-rounded.webp`,
     walletHeroUrl: `${CARD_ORIGIN}/banner_logo_inktimely.webp`,
     avatarUrl: `${CARD_ORIGIN}/logo.jpg`,
     avatarPath: '/logo.webp',
