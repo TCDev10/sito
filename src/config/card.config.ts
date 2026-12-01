@@ -19,7 +19,7 @@ export const CARD = {
   walletBackground: '#142952',
   assets: {
     walletWideLogoUrl: assetUrl('wallet-wide.png'),
-    walletHeroUrl: assetUrl('wallet-hero.png'),
+    walletHeroUrl: `${CARD_ORIGIN}/logo.jpg`,
     avatarUrl: `${CARD_ORIGIN}/logo.jpg`,
     googleWalletBadgePath: assetPath('google-wallet-it.svg'),
   },
@@ -94,7 +94,7 @@ export function walletObjectPayload(issuerId: string) {
     hexBackgroundColor: CARD.walletBackground,
     heroImage: {
       sourceUri: { uri: CARD.assets.walletHeroUrl },
-      contentDescription: { defaultValue: { language: 'it', value: 'Grafica di InkTimely' } },
+      contentDescription: { defaultValue: { language: 'it', value: 'Logo TCDev' } },
     },
     wideLogo: {
       sourceUri: { uri: CARD.assets.walletWideLogoUrl },
